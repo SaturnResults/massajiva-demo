@@ -49,9 +49,9 @@ p{margin:0}
 .pill-white:hover{background:var(--beige)}
 
 /* header: solid green at the top, slides away on scroll down, returns as frosted glass on scroll up */
-.hdr{position:sticky;top:0;z-index:50;background:var(--lime);color:var(--green);will-change:transform;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);transition:background-color .4s ease,box-shadow .4s ease}
+.hdr{position:sticky;top:0;z-index:50;background:var(--lime);color:var(--green);transition:background-color .4s ease,box-shadow .4s ease}
 .hdr.settle{transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease}
-.hdr.frost{background:rgba(194,250,21,.74);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 34px -20px rgba(17,74,85,.45)}
+.hdr.frost{background:rgba(194,250,21,.74);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 34px -20px rgba(17,74,85,.45)}
 .hdr .wrap{display:flex;align-items:center;gap:24px;padding-block:14px;max-width:1400px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{width:auto;height:40px;object-fit:contain}

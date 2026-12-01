@@ -145,6 +145,18 @@ section{scroll-margin-top:96px}
 .svc-card .price small{font:500 12px var(--sans);color:var(--mute);margin-left:4px}
 .svc-card .go{font-weight:600;font-size:14px;color:var(--green)}
 .svc-note{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:500}
+/* new laser + skin treatments: teal cards so they read as separate from the massage menu */
+.svc-new{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+.svc-new h3.t{font-size:clamp(28px,2.6vw,36px)}
+.nx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.nx{background:radial-gradient(320px 320px at 92% 0%,rgba(194,250,21,.2),rgba(194,250,21,0) 70%),var(--green);color:#fff;border-radius:var(--r-lg);padding:30px 28px 26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.nx:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(0,0,0,.5)}
+.nx .new{align-self:flex-start;background:var(--lime);color:var(--green-d);font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.nx h3{font-size:30px}
+.nx p{color:rgba(255,255,255,.84);font-size:14.5px;max-width:44ch}
+.nx .ft{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.nx .free{font:400 21px/1 var(--serif)}
+.nx .go{background:var(--lime);color:var(--green-d);font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;white-space:nowrap}
 
 /* conditions */
 .cond{background:var(--sage);border-radius:var(--r-xl);padding:70px 64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -316,6 +328,8 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
   .intro .txt{margin-bottom:24px}
   .svc{padding:32px 20px}
   .svc-grid{grid-template-columns:1fr}
+  .nx-grid{grid-template-columns:1fr}
+  .nx{padding:26px 22px 22px}
   .cond{padding:36px 20px}
   .figure{max-width:340px}
   .why .img{aspect-ratio:4/3}
@@ -369,6 +383,8 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
     <button class="sq menu close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a class="ml" href="#about">About Massajiva</a>
     <a class="ml" href="#treatments">Treatments &amp; Prices</a>
+    <a class="ml" href="laser-hair-removal.html">Laser Hair Removal</a>
+    <a class="ml" href="hydrafacial.html">Hydrafacial</a>
     <a class="ml" href="#conditions">Conditions Treated</a>
     <a class="ml" href="#reviews">Reviews</a>
     <a class="ml" href="#faq">FAQ</a>
@@ -447,6 +463,24 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
         </a>
       </div>
       <div class="svc-note"><i class="plus"></i>14 massage treatments, including Sports, Pregnancy, Lymphatic Drainage, Reflexology and Indian Head. Combination deals from £100.</div>
+      <div class="svc-new" id="new-treatments">
+        <span class="eyebrow">New at Massajiva</span>
+        <h3 class="t">Laser Hair Removal and Hydrafacial</h3>
+        <div class="nx-grid">
+          <a class="nx" href="laser-hair-removal.html">
+            <span class="new">New</span>
+            <h3>Laser Hair Removal</h3>
+            <p>Virtually pain-free laser hair removal with the Soprano Titanium, suitable for all skin tones. Start with a free consultation and patch test.</p>
+            <div class="ft"><span class="free">Free consultation</span><span class="go">Find out more →</span></div>
+          </a>
+          <a class="nx" href="hydrafacial.html">
+            <span class="new">New</span>
+            <h3>Hydrafacial</h3>
+            <p>Deep cleansing, extraction and hydration in one treatment, with no downtime. Start with a free skin consultation.</p>
+            <div class="ft"><span class="free">Free consultation</span><span class="go">Find out more →</span></div>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -596,7 +630,7 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
     <div class="faq rv">
       <h2>FAQ</h2>
       <details class="qa" open><summary><span class="qrow"><span>Where is Massajiva?</span><i class="qi"></i></span></summary><div class="qb"><p>Massajiva is at Suite 1, Scott House, Admirals Way, London E14 9UG, in Canary Wharf. It's easy to reach from Canary Wharf station, or take the DLR to Canary Wharf or South Quay.</p></div></details>
-      <details class="qa"><summary><span class="qrow"><span>What treatments does Massajiva offer?</span><i class="qi"></i></span></summary><div class="qb"><p>We offer 14 massage treatments: Deep Tissue, Sports, Swedish, Relaxing, Therapeutic, Back, Neck &amp; Shoulders, Hot Stone, Pregnancy, Manual Lymphatic Drainage, Anti-Cellulite, Reflexology, Indian Head, Face Massage and our Massajiva Classic, plus Aromatherapy and combination deals.</p></div></details>
+      <details class="qa"><summary><span class="qrow"><span>What treatments does Massajiva offer?</span><i class="qi"></i></span></summary><div class="qb"><p>We offer 14 massage treatments: Deep Tissue, Sports, Swedish, Relaxing, Therapeutic, Back, Neck &amp; Shoulders, Hot Stone, Pregnancy, Manual Lymphatic Drainage, Anti-Cellulite, Reflexology, Indian Head, Face Massage and our Massajiva Classic, plus Aromatherapy and combination deals. We also now offer <a href="laser-hair-removal.html">laser hair removal</a> and <a href="hydrafacial.html">Hydrafacial</a>, each starting with a free consultation.</p></div></details>
       <details class="qa"><summary><span class="qrow"><span>How much does a massage cost?</span><i class="qi"></i></span></summary><div class="qb"><p>Most massages are £55 for 30 minutes, £90 for 60 minutes and £135 for 90 minutes. Hot Stone starts at £90 for 60 minutes, and combination deals start at £100. See every option on the <a href="booking.html">booking page</a>.</p></div></details>
       <details class="qa"><summary><span class="qrow"><span>What is your cancellation policy?</span><i class="qi"></i></span></summary><div class="qb"><p>Please give at least 24 hours' notice to cancel or move an appointment. Cancellations, changes or no-shows with less notice are charged in full, as we can rarely fill the slot at short notice.</p></div></details>
       <details class="qa"><summary><span class="qrow"><span>Can I have a massage while pregnant?</span><i class="qi"></i></span></summary><div class="qb"><p>Yes. Our Pregnancy Massage is designed to ease the aches and tension that come with pregnancy. Please let us know about any health conditions when you book.</p></div></details>
@@ -625,7 +659,7 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
       </div>
       <div>
         <h4>Treatments</h4>
-        <ul><li><a href="booking.html?t=deep">Deep Tissue Massage</a></li><li><a href="booking.html?t=sport">Sports Massage</a></li><li><a href="booking.html?t=swedish">Swedish Massage</a></li><li><a href="booking.html?t=hotstone">Hot Stone Massage</a></li><li><a href="booking.html?t=preg">Pregnancy Massage</a></li><li><a href="booking.html?t=mld">Lymphatic Drainage</a></li></ul>
+        <ul><li><a href="booking.html?t=deep">Deep Tissue Massage</a></li><li><a href="booking.html?t=sport">Sports Massage</a></li><li><a href="booking.html?t=swedish">Swedish Massage</a></li><li><a href="booking.html?t=hotstone">Hot Stone Massage</a></li><li><a href="booking.html?t=preg">Pregnancy Massage</a></li><li><a href="booking.html?t=mld">Lymphatic Drainage</a></li><li><a href="laser-hair-removal.html">Laser Hair Removal</a></li><li><a href="hydrafacial.html">Hydrafacial</a></li></ul>
       </div>
       <div>
         <h4>Conditions</h4>

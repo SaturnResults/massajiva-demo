@@ -50,7 +50,9 @@ section{padding-block:44px;scroll-margin-top:84px}
 .btn[disabled]{opacity:.6;cursor:progress;transform:none}
 
 /* header: logo and phone only, so the only ways off the page are the form and the phone */
-.hdr{position:sticky;top:0;z-index:60;background:var(--lime);color:var(--green)}
+/* slides away when scrolling down so the form gets the full screen, and returns on scroll up */
+.hdr{position:sticky;top:0;z-index:60;background:var(--lime);color:var(--green);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.hdr.away{transform:translateY(-100%)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .hdr .logo img{height:36px;width:auto}
 .hdr-acts{display:flex;align-items:center;gap:10px}
@@ -219,7 +221,15 @@ footer .fine{max-width:46ch}
 }
 @media (max-width:720px){
   section{padding-block:32px}
-  .hero-card{padding:26px 18px 18px}
+  /* phones: give the form nearly the full width of the screen */
+  .hero{padding-top:8px}
+  .hero .wrap{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .hero-card{padding:24px 10px 10px;border-radius:22px}
+  .hero-copy{padding-inline:10px}
+  .form-card{padding:22px 16px 18px;border-radius:18px}
+  .chip span{padding:12px 15px}
+  .strip{gap:8px}
+  .strip div{padding:16px}
   .proof{margin-top:18px}
   .proof b{font-size:40px}
   .steps,.cmp{grid-template-columns:1fr}

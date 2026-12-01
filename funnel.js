@@ -29,6 +29,23 @@
   AD_KEYS.forEach(function (k) { if (qs.get(k)) ad[k] = qs.get(k); });
   store('mj_ad', ad);
 
+  // Header hides on the way down the page and comes back as soon as the visitor scrolls up.
+  var hdr = document.querySelector('.hdr');
+  if (hdr) {
+    var lastY = Math.max(0, window.scrollY), queued = false;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var y = Math.max(0, window.scrollY), d = y - lastY;
+        if (Math.abs(d) < 6) return; // ignore jitter
+        hdr.classList.toggle('away', d > 0 && y > hdr.offsetHeight);
+        lastY = y;
+      });
+    }, { passive: true });
+  }
+
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 

@@ -4,8 +4,13 @@
    slides away on the way down the page and returns on the way up. */
 /* fixed, as on Longis Bay, so tightening on scroll never moves the page underneath it; the body padding holds its place */
 body{padding-top:62px}
-.mnav{position:fixed;top:0;left:0;right:0;z-index:90;padding:11px 0;background:rgba(194,250,21,.92);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);transition:transform .35s cubic-bezier(.4,0,.2,1),background .3s,box-shadow .3s,padding .3s;font-family:var(--sans,"Manrope",system-ui,sans-serif)}
-.mnav.scrolled{background:rgba(194,250,21,.96);box-shadow:0 10px 30px -18px rgba(17,74,85,.5);padding:8px 0}
+/* Lime behind everything, white on the page surface. Phone browsers colour the top of the screen from the
+   page background, so it stays lime even while the header is hidden. */
+html,body{background:#c2fa15}
+.page{background:#fff;min-height:calc(100vh - 62px);min-height:calc(100dvh - 62px)} /* short pages still fill the screen with white */
+.mnav{position:fixed;top:0;left:0;right:0;z-index:90;padding:11px 0;background:#c2fa15;transition:transform .35s cubic-bezier(.4,0,.2,1),background .3s,box-shadow .3s,padding .3s;font-family:var(--sans,"Manrope",system-ui,sans-serif)}
+/* solid lime at the top of the page; glass only once it sits over content (a permanent blur makes Safari drop the colour) */
+.mnav.scrolled{background:rgba(194,250,21,.9);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 10px 30px -18px rgba(17,74,85,.5);padding:8px 0}
 .mnav.mnav--hidden{transform:translateY(-100%)}
 .mnav__inner{max-width:1400px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:32px}
 .mnav__logo{flex:none;display:flex;align-items:center}

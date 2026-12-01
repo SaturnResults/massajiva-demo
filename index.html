@@ -65,40 +65,11 @@ section{padding-block:56px}
 .tag{display:inline-flex;align-items:center;gap:10px;background:var(--beige);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
 a.tag:hover{background:#fff}
 
-/* header: solid green at the top, slides away on scroll down, returns as frosted glass on scroll up */
-.hdr{position:sticky;top:0;z-index:60;background:var(--lime);color:var(--green);transition:background-color .4s ease,box-shadow .4s ease}
-.hdr.settle{transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease}
-.hdr.frost{background:rgba(194,250,21,.74);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 34px -20px rgba(17,74,85,.45)}
-.hdr .wrap-wide{display:flex;align-items:center;gap:24px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{width:auto;height:40px;object-fit:contain}
-.hdr .logo img{width:auto;height:40px;border-radius:0}
 .logo span{font:400 21px/1 var(--serif);letter-spacing:.01em}
 .logo small{display:block;font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-top:6px}
-.hdr .logo small{color:rgba(17,74,85,.75)}
-.hdr nav{display:flex;gap:clamp(18px,2.3vw,34px);font-weight:500;font-size:15px;margin-inline:auto}
-.hdr nav a{text-decoration:none;color:var(--green);opacity:.88;position:relative;padding-block:6px}
-.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--green);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.hdr nav a:hover{opacity:1}
-.hdr nav a:hover::after{transform:scaleX(1)}
-.hacts{display:flex;align-items:center;gap:10px;flex:none}
-.hpill{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 20px 7px 7px;font-weight:500;font-size:15px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-.hpill:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(0,0,0,.45)}
-.hpill .ci{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center}
-.hpill .ci svg{width:15px;height:15px;stroke:var(--lime)}
-.hpill .ci.pt::before{content:"";width:15px;height:15px;background:var(--lime);-webkit-mask:var(--petal) center/contain no-repeat;mask:var(--petal) center/contain no-repeat}
-.sq{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:0;cursor:pointer;text-decoration:none;background:var(--sage);color:var(--ink)}
-.sq svg{width:18px;height:18px}
-.hdr .sq{display:none;width:42px;height:42px;border-radius:12px;place-items:center;background:rgba(17,74,85,.1);color:var(--green);text-decoration:none}
-.hdr .sq:hover{background:rgba(17,74,85,.18)}
 section{scroll-margin-top:96px}
-.menu-panel{position:fixed;inset:0;z-index:80;background:rgba(7,8,7,.35);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
-.menu-panel.open{opacity:1;pointer-events:auto}
-.menu-panel .sheet{width:min(400px,100%);height:100%;background:#fff;padding:24px max(24px,env(safe-area-inset-right)) 24px 28px;display:flex;flex-direction:column;gap:6px;transform:translateX(30px);transition:transform .25s}
-.menu-panel.open .sheet{transform:none}
-.menu-panel .close{align-self:flex-end;margin-bottom:12px}
-.menu-panel a.ml{font:400 30px/1.25 var(--serif);text-decoration:none;padding-block:6px;border-bottom:1px solid var(--line)}
-.menu-panel .foot{margin-top:auto;display:grid;gap:10px}
 
 /* hero */
 .hero{padding-block:14px 0}
@@ -302,14 +273,7 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
 .rv{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
 .js .rv.pre{opacity:0;transform:translateY(24px)}
 
-@media (max-width:1300px){
-  .hpill.ph{display:none}
-}
 @media (max-width:1080px){
-  .hdr nav{display:none}
-  .hdr .hpill{display:none}
-  .hdr .sq{display:grid}
-  .hacts{margin-left:auto}
   .fgrid{grid-template-columns:1fr 1fr}
   .track{grid-auto-columns:calc((100% - 18px)/2)}
 }
@@ -322,7 +286,7 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
   .notch::after{right:-28px;background:radial-gradient(circle at 100% 0,transparent 27.5px,#fff 28px)}
   .hero-card{border-radius:24px}
   .logo span{font-size:18px}
-  .logo img,.hdr .logo img{width:auto;height:32px}
+  .logo img{width:auto;height:32px}
   .intro,.why,.cond,.req{grid-template-columns:1fr}
   .intro .tall{display:none}
   .intro .txt{margin-bottom:24px}
@@ -353,46 +317,49 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv.pre{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
-<header class="hdr" id="top">
-  <div class="wrap-wide">
-    <a class="logo" href="#top" aria-label="Massajiva home">
-      <img src="img/logo-teal.png" alt="Massajiva" width="125" height="40">
-    </a>
-    <nav aria-label="Main">
+<header class="mnav" id="mnav">
+  <div class="mnav__inner" id="top">
+    <a class="mnav__logo" href="#top" aria-label="Massajiva home"><img src="img/logo-lime.png" alt="Massajiva" width="119" height="38"></a>
+    <nav class="mnav__links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#treatments">Treatments</a>
-      <a href="#conditions">Conditions</a>
+      <a href="laser-hair-removal.html">Laser Hair Removal</a>
+      <a href="hydrafacial.html">Hydrafacial</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact Us</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="hacts">
-      <a class="hpill ph" href="tel:+442037935251"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>020 3793 5251</a>
-      <a class="hpill" href="booking.html"><span class="ci pt"></span>Book Now</a>
-      <a class="sq" href="tel:+442037935251" aria-label="Call 020 3793 5251"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-      <button class="sq" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="mnav__cta" href="booking.html">Book Now</a>
+    <div class="mnav__tools">
+      <a class="mnav__sq" href="tel:+442037935251" aria-label="Call 020 3793 5251"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button class="mnav__sq mnav__hamburger" id="mnavOpen" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnavDrawer"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<div class="menu-panel" id="menu" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-label="Menu">
-    <button class="sq menu close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <a class="ml" href="#about">About Massajiva</a>
-    <a class="ml" href="#treatments">Treatments &amp; Prices</a>
-    <a class="ml" href="laser-hair-removal.html">Laser Hair Removal</a>
-    <a class="ml" href="hydrafacial.html">Hydrafacial</a>
-    <a class="ml" href="#conditions">Conditions Treated</a>
-    <a class="ml" href="#reviews">Reviews</a>
-    <a class="ml" href="#faq">FAQ</a>
-    <a class="ml" href="#contact">Contact</a>
-    <div class="foot">
-      <a class="pill pill-green" href="booking.html" style="justify-content:center">Book Appointment</a>
-      <a class="pill pill-beige" href="tel:+442037935251" style="justify-content:center">Call 020 3793 5251</a>
-    </div>
+<div class="mnav-overlay" id="mnavOverlay"></div>
+<div class="mnav-drawer" id="mnavDrawer" role="dialog" aria-label="Menu" aria-hidden="true">
+  <div class="mnav-drawer__head">
+    <img src="img/logo-lime.png" alt="Massajiva" width="100" height="32">
+    <button class="mnav-drawer__close" id="mnavClose" type="button" aria-label="Close menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mnav-drawer__body">
+    <a href="#about">About</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#conditions">Conditions Treated</a>
+    <a href="laser-hair-removal.html">Laser Hair Removal</a>
+    <a href="hydrafacial.html">Hydrafacial</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="mnav-drawer__foot">
+    <a class="primary" href="booking.html">Book Appointment</a>
+    <a class="call" href="tel:+442037935251"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Call 020 3793 5251</a>
   </div>
 </div>
 
@@ -675,46 +642,12 @@ footer{background:linear-gradient(180deg,rgba(194,250,21,.55) 0%,var(--sage) 100
 
 <a class="fab" id="fab" href="booking.html" aria-label="Book an appointment"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><span>Book now</span></a>
 
+<script src="header.js"></script>
 <script>
 document.documentElement.classList.add('js');
 (function(){
-  // header: follows the scroll out and back in, then settles fully shown or hidden when scrolling stops;
-  // solid at the top of the page, frosted glass once it sits over the content
-  var hdr=document.querySelector('.hdr'),lastY=Math.max(0,scrollY),off=0,dir=0,travel=0,ticking=false,idle,endT;
-  function place(){hdr.style.transform=off?'translate3d(0,'+off+'px,0)':''}
-  function settle(){
-    var h=hdr.offsetHeight;
-    // settle in the direction you were scrolling; tiny nudges settle by whichever half is showing
-    if(scrollY<=h||(dir<0&&travel>6))off=0;
-    else if(dir>0&&travel>24)off=-h;
-    else off=off<-h/2?-h:0;
-    hdr.classList.add('settle');place();
-    clearTimeout(endT);endT=setTimeout(function(){hdr.classList.remove('settle')},400);
-  }
-  function sc(){
-    ticking=false;
-    var y=Math.max(0,scrollY),h=hdr.offsetHeight,d=y-lastY;lastY=y;
-    if(d){if((d>0)!==(dir>0))travel=0;dir=d>0?1:-1;travel+=Math.abs(d)}
-    if(hdr.classList.contains('settle')){
-      var m=getComputedStyle(hdr).transform;off=m&&m!=='none'?parseFloat(m.split(',')[5])||0:0;
-      hdr.classList.remove('settle');clearTimeout(endT);
-    }
-    if(menu.classList.contains('open')||y<=0){off=0}
-    else{off=Math.min(0,Math.max(-h,off-d))}
-    place();
-    hdr.classList.toggle('frost',y>h);
-    clearTimeout(idle);idle=setTimeout(settle,140);
-  }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(sc)}},{passive:true});
-  hdr.classList.toggle('frost',scrollY>hdr.offsetHeight);
 
-  // menu
-  var menu=document.getElementById('menu'),mb=document.getElementById('menuBtn');
-  function setMenu(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o)}
-  mb.onclick=function(){setMenu(true)};
-  document.getElementById('menuClose').onclick=function(){setMenu(false)};
-  menu.addEventListener('click',function(e){if(e.target===menu||e.target.closest('a'))setMenu(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);hidePop()}});
+  addEventListener('keydown',function(e){if(e.key==='Escape')hidePop()});
 
   // floating button pulses its label once
   var fab=document.getElementById('fab');

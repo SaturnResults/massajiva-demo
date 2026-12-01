@@ -1,0 +1,60 @@
+/* Massajiva site header, shared by every page.
+   Same design as the Longis Bay header: a dark glass bar with the logo on the left, quiet text links with an
+   accent underline, one button, and a slide-in drawer on smaller screens. It tightens once you scroll,
+   slides away on the way down the page and returns on the way up. */
+/* fixed, as on Longis Bay, so tightening on scroll never moves the page underneath it; the body padding holds its place */
+body{padding-top:62px}
+.mnav{position:fixed;top:0;left:0;right:0;z-index:90;padding:11px 0;background:rgba(11,55,64,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.4,0,.2,1),background .3s,box-shadow .3s,padding .3s;font-family:var(--sans,"Manrope",system-ui,sans-serif)}
+.mnav.scrolled{background:rgba(11,55,64,.98);box-shadow:0 1px 0 rgba(255,255,255,.06);padding:8px 0}
+.mnav.mnav--hidden{transform:translateY(-100%)}
+.mnav__inner{max-width:1400px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:32px}
+.mnav__logo{flex:none;display:flex;align-items:center}
+.mnav__logo img{height:38px;width:auto;display:block}
+
+.mnav__links{display:flex;align-items:center;gap:4px;margin-left:auto}
+.mnav__links a{font-size:14px;font-weight:500;line-height:1;color:rgba(255,255,255,.72);text-decoration:none;padding:10px 12px;border-radius:6px;position:relative;white-space:nowrap;transition:color .3s}
+.mnav__links a:hover,.mnav__links a.active{color:#fff}
+.mnav__links a::after{content:"";position:absolute;bottom:2px;left:12px;right:12px;height:1.5px;background:var(--lime,#c2fa15);transform:scaleX(0);transition:transform .3s cubic-bezier(.4,0,.2,1);border-radius:2px}
+.mnav__links a:hover::after,.mnav__links a.active::after{transform:scaleX(1)}
+
+.mnav__cta{flex:none;margin-left:12px;display:inline-flex;align-items:center;background:var(--lime,#c2fa15);color:#0b3740;font-size:14px;font-weight:700;line-height:1;text-decoration:none;padding:13px 22px;border-radius:999px;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
+.mnav__cta:hover{background:#aee600;transform:translateY(-1px);box-shadow:0 6px 20px rgba(194,250,21,.3)}
+
+/* call + menu buttons, shown once the links no longer fit */
+.mnav__tools{display:none;align-items:center;gap:8px;flex:none}
+.mnav__sq{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:8px;cursor:pointer;color:rgba(255,255,255,.88);text-decoration:none;padding:0;transition:background .2s}
+.mnav__sq:hover{background:rgba(255,255,255,.14)}
+.mnav__sq svg{width:17px;height:17px}
+.mnav__hamburger{flex-direction:column;gap:4.5px}
+.mnav__hamburger span{width:18px;height:1.5px;background:rgba(255,255,255,.85);border-radius:2px;display:block}
+
+/* drawer */
+.mnav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mnav-overlay.open{display:block}
+.mnav-drawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;height:100dvh;width:min(85vw,360px);background:#fff;z-index:101;overflow:hidden;transform:translateX(110%);visibility:hidden;transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s .32s;box-shadow:-12px 0 48px rgba(0,0,0,.2);font-family:var(--sans,"Manrope",system-ui,sans-serif)}
+.mnav-drawer.open{transform:translateX(0);visibility:visible;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.mnav-drawer__head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#0b3740;flex:none}
+.mnav-drawer__head img{height:32px;width:auto;display:block}
+.mnav-drawer__close{display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:7px;cursor:pointer;color:rgba(255,255,255,.85);padding:0;transition:background .2s}
+.mnav-drawer__close:hover{background:rgba(255,255,255,.2)}
+.mnav-drawer__body{flex:1;min-height:0;overflow-y:auto;padding:8px 0 170px}
+.mnav-drawer__body a{display:block;padding:16px 22px;font-size:15.5px;font-weight:500;color:#0b3740;text-decoration:none;border-bottom:1px solid #eef3ec;transition:background .15s}
+.mnav-drawer__body a:hover{background:#f7f9f4}
+.mnav-drawer__body a.active{font-weight:700}
+.mnav-drawer__foot{position:absolute;bottom:0;left:0;right:0;padding:16px 22px max(22px,env(safe-area-inset-bottom));border-top:1px solid #eef3ec;background:#fff;display:flex;flex-direction:column;gap:10px}
+.mnav-drawer__foot a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;transition:background .2s}
+.mnav-drawer__foot .primary{background:var(--lime,#c2fa15);color:#0b3740}
+.mnav-drawer__foot .primary:hover{background:#aee600}
+.mnav-drawer__foot .call{background:#eef6d9;color:#0b3740;border:1px solid #e2efbf;font-weight:600}
+.mnav-drawer__foot .call:hover{background:#e2efbf}
+.mnav-drawer__foot svg{width:18px;height:18px}
+
+@media (max-width:1120px){
+  .mnav__links,.mnav__cta{display:none}
+  .mnav__tools{display:flex}
+}
+@media (max-width:768px){
+  .mnav__inner{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .mnav__logo img{height:32px}
+}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav-drawer{transition:none}}

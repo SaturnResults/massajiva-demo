@@ -49,18 +49,6 @@ section{padding-block:44px;scroll-margin-top:84px}
 .btn-ghost{background:transparent;color:var(--green);padding:10px 4px;font-weight:600;font-size:14px}
 .btn[disabled]{opacity:.6;cursor:progress;transform:none}
 
-/* header: logo and phone only, so the only ways off the page are the form and the phone */
-/* slides away when scrolling down so the form gets the full screen, and returns on scroll up */
-.hdr{position:sticky;top:0;z-index:60;background:var(--lime);color:var(--green);transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.hdr.away{transform:translateY(-100%)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.hdr .logo img{height:36px;width:auto}
-.hdr-acts{display:flex;align-items:center;gap:10px}
-.hcall{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;border-radius:999px;padding:6px 18px 6px 6px;font-weight:600;font-size:15px;white-space:nowrap}
-.hcall i{width:32px;height:32px;border-radius:50%;background:var(--green);display:grid;place-items:center}
-.hcall svg{width:15px;height:15px;stroke:var(--lime)}
-.hdr .btn{padding:13px 20px;font-size:14px}
-
 /* hero */
 .hero{padding-block:14px 0}
 /* the glow is a background layer, not an overflowing element, so focusing a field can never scroll the card sideways */
@@ -217,7 +205,6 @@ footer .fine{max-width:46ch}
   .split,.clinic{grid-template-columns:1fr;gap:28px}
   .split .img{aspect-ratio:16/11}
   .rev-grid{grid-template-columns:1fr 1fr}
-  .hdr .btn{display:none}
 }
 @media (max-width:720px){
   section{padding-block:32px}
@@ -239,8 +226,6 @@ footer .fine{max-width:46ch}
   .rc{scroll-snap-align:start}
   .qa summary{font-size:19px;padding:17px 0}
   .qa p{padding-right:0}
-  .hcall span{display:none}
-  .hcall{padding:6px}
   .mbar{display:flex}
   .gallery .a{aspect-ratio:4/5}
 }

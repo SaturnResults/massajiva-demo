@@ -13,7 +13,7 @@
     var y = window.scrollY;
     var upThreshold = window.innerWidth <= 768 ? 80 : 0; // phones: a deliberate scroll up, not a wobble
     nav.classList.toggle('scrolled', y > 40);
-    if (drawer.classList.contains('open')) { lastY = y; return; }
+    if (drawer && drawer.classList.contains('open')) { lastY = y; return; }
     if (y <= 80) {
       nav.classList.remove('mnav--hidden');
       downFrom = y; hiddenAt = 0;
@@ -28,6 +28,7 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  if (!drawer) return; // ad landing pages have no menu
 
   function setMenu(open) {
     drawer.classList.toggle('open', open);

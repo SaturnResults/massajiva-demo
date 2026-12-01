@@ -53,6 +53,12 @@ body{padding-top:62px}
   .mnav__links,.mnav__cta{display:none}
   .mnav__tools{display:flex}
 }
+/* ad landing pages: two in-page links and the phone number are short enough to stay until phone width */
+@media (min-width:721px){
+  .mnav--ad .mnav__links{display:flex}
+  .mnav--ad .mnav__cta{display:inline-flex}
+  .mnav--ad .mnav__tools{display:none}
+}
 @media (max-width:768px){
   .mnav__inner{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
   .mnav__logo img{height:32px}

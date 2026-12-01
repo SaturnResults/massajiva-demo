@@ -99,7 +99,7 @@
 
       function done(demo) {
         store(KEY, { first: lead.name.split(' ')[0], campaign: campaign, demo: demo, tracked: false });
-        location.href = 'thank-you.html?t=' + encodeURIComponent(campaign);
+        location.href = 'thank-you?t=' + encodeURIComponent(campaign);
       }
       if (!CONFIG.endpoint) { done(true); return; }
 
